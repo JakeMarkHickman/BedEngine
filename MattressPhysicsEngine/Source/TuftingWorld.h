@@ -34,6 +34,7 @@ namespace Mattress
         void ResolveContacts();
 
         void ApplyForce(uint64_t physicsBodyHandle, Pillow::Vector3f forceToAdd);
+        void CommitForces();
 
         void PhysicsStep(float deltaTime);
 

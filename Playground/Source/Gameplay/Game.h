@@ -90,7 +90,7 @@ namespace Test
             textureAnimTwo.push_back(frameThreeTwo);
             textureAnimTwo.push_back(frameFourTwo);
 
-            float playerSpeed = 10.0f;
+            float playerSpeed = 5.0f;
             Pillow::Vector3f cameraOffset = Pillow::Vector3f(0.0f, 0.0f, -5.0f);
 
             //WORLD 1

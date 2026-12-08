@@ -6,6 +6,15 @@
 buildPath="build"                           # The path to build to
 StaticBuild=true
 Debug=true
+Optimise=true
+
+if $Optimise; then
+    echo Running Optimisation build...
+    OptimiseFlags="-O2"
+else
+    echo Running Unoptimised build...
+    OptimiseFlags="-O0 -g"
+fi
 
 SharedDependencies="-IPillowMath/include -ISleepTraceDebugger/Source -IFrameUtility/Source"
 
@@ -19,7 +28,7 @@ Includes="$SharedDependencies -I$Source $GLFW -I$Dependencies/stb_image -I$Depen
 
 OpenGL="$Source/OpenGl"
 Cpps="$Source/Duvet.cpp $Source/Shader.cpp $Source/Batch.cpp $Source/GPUBuffer.cpp $Source/VertexArray.cpp $Source/Mesh.cpp $Source/Texture.cpp $Source/Camera.cpp $Dependencies/stb_image/stb_image.cpp $Source/BasicShapes.cpp $Source/OBJLoader.cpp $Source/RenderableObject.cpp" #$OpenGL/OpenGPUBuffer.cpp $OpenGL/OpenShader.cpp $OpenGL/OpenRenderer.cpp  $OpenGL/OpenVertexArray.cpp
-Flags="-std=c++20 -Wno-c++20-extensions"
+Flags="-std=c++20 -Wno-c++20-extensions $OptimiseFlags"
 Predef="-DGLEW_STATIC"
 OutputFile=""
 
@@ -47,7 +56,7 @@ Source="MattressPhysicsEngine/Source"
 
 Includes="$SharedDependencies -I$Source"
 Cpps="$Source/TuftingWorld.cpp $Source/PhysicsIntergration.cpp $Source/Collision/CollisionCheck.cpp"
-Flags="-std=c++20 -Wno-c++20-extensions"
+Flags="-std=c++20 -Wno-c++20-extensions $OptimiseFlags"
 Predef=""
 OutputFile=""
 
@@ -96,8 +105,8 @@ GameLibs=""             # Libs for the game
 EngineLibs="$buildPath/Static/Mattress.lib $buildPath/Static/Quilt.lib"             # Libs for the engine
 
 #flags
-GameFlags="-fuse-ld=lld-link -std=c++20 -Wno-c++20-extensions"                      # Flags for the game
-EngineFlags="-fuse-ld=lld-link -std=c++20 -Wno-c++20-extensions"                    # Flags for the engine
+GameFlags="-fuse-ld=lld-link -std=c++20 -Wno-c++20-extensions $OptimiseFlags"       # Flags for the game
+EngineFlags="-fuse-ld=lld-link -std=c++20 -Wno-c++20-extensions $OptimiseFlags"     # Flags for the engine
 
 #Preprocessor Definitions
 GamePredef=""                                                                       # Definitions for the game

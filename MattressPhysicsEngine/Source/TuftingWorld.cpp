@@ -21,6 +21,7 @@ uint64_t Mattress::TuftingWorld::AddPhysicsBody(Pillow::Vector3f& position, floa
     m_BodyData.Masses.push_back(mass);
     m_BodyData.Velocities.push_back(Pillow::Vector3f(0.0f, 0.0f, 0.0f));
     m_BodyData.Forces.push_back(Pillow::Vector3f(0.0f, 0.0f, 0.0f));
+    m_BodyData.QueuedForces.push_back(Pillow::Vector3f(0.0f, 0.0f, 0.0f));
 
     return currentPhysicsHandle;
 }
@@ -113,13 +114,19 @@ void Mattress::TuftingWorld::ResolveContacts()
 
         Pillow::Vector3f impulse = contact.Normal * (-closingSpeed / invSum);
         m_BodyData.Velocities[contact.BodyA] -= impulse * invA;
-        m_BodyData.Velocities[contact.BodyB] += impulse * invA;
+        m_BodyData.Velocities[contact.BodyB] += impulse * invB;
     }
 }
 
 void Mattress::TuftingWorld::ApplyForce(uint64_t physicsBodyHandle, Pillow::Vector3f forceToAdd)
 {
-    m_BodyData.Forces[physicsBodyHandle] += forceToAdd;
+    m_BodyData.QueuedForces[physicsBodyHandle] += forceToAdd;
+}
+
+void Mattress::TuftingWorld::CommitForces()
+{
+    std::swap(m_BodyData.Forces, m_BodyData.QueuedForces);
+    std::fill(m_BodyData.QueuedForces.begin(), m_BodyData.QueuedForces.end(), Pillow::Vector3f(0.0f));
 }
 
 /*
@@ -149,7 +156,7 @@ void Mattress::TuftingWorld::PhysicsStep(float deltaTime)
 
     for(int bodyHandle = 0; bodyHandle < m_NextPhysicsHandle; bodyHandle++)
     {
-        Pillow::Vector3f acceleration = m_BodyData.Forces[bodyHandle] / m_BodyData.Masses[bodyHandle];
+        Pillow::Vector3f acceleration = m_BodyData.Forces[bodyHandle] / InverseMass(m_BodyData.Masses[bodyHandle]);
         m_BodyData.Velocities[bodyHandle] += acceleration * deltaTime;
         m_BodyData.Positions[bodyHandle] += m_BodyData.Velocities[bodyHandle] * deltaTime;
     }

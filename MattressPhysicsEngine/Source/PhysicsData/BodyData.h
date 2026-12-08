@@ -14,5 +14,6 @@ namespace Mattress
 
         //Forces can be moved out of here as it may not be used for movement
         std::vector<Pillow::Vector3f> Forces;
+        std::vector<Pillow::Vector3f> QueuedForces;
     };
 }
