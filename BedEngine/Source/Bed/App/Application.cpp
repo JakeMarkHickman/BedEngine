@@ -203,7 +203,7 @@ namespace Bed
 
             m_Time.CalculateDeltaTime();
 
-            LOG_DEBUG("FPS: ", m_Time.GetFramesPerSecond());
+            //LOG_DEBUG("FPS: ", m_Time.GetFramesPerSecond());
 
             for(auto& world : m_Game->GetActiveWorlds())
             {

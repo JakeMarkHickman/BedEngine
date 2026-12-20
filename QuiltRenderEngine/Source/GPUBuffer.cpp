@@ -80,6 +80,13 @@ void Quilt::BufferManager::CopyRegion(Quilt::CopyInfo copyInfo)
     GLCall(glBindBuffer(GL_COPY_READ_BUFFER, m_BufferStorage.Handles[copyInfo.ReadBuffer]));
     GLCall(glBindBuffer(GL_COPY_WRITE_BUFFER, m_BufferStorage.Handles[copyInfo.WriteBuffer]));
 
+    LOG_INFO("Copy: rb=", copyInfo.ReadBuffer, " wb=", copyInfo.WriteBuffer,
+         " readOff=", copyInfo.ReadOffset, " writeOff=", copyInfo.WriteOffset,
+         " count=", copyInfo.Count,
+         " readBytes=", readBytes, " writeBytes=", writeBytes, " size=", byteSize,
+         " readCap=", m_BufferStorage.DataSizes[copyInfo.ReadBuffer] * m_BufferStorage.DataCounts[copyInfo.ReadBuffer],
+         " occupied=", m_BufferStorage.OccipiedCounts[copyInfo.ReadBuffer]);
+
     GLCall(glCopyBufferSubData(GL_COPY_READ_BUFFER, GL_COPY_WRITE_BUFFER, readBytes, writeBytes, byteSize));
 }
 
